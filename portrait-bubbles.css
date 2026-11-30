@@ -1,0 +1,28 @@
+.cs-portrait-bubbles{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden}
+.cs-portrait-bubbles--ready{visibility:visible}
+.cs-portrait-bubble{position:absolute;width:max-content;max-width:230px}
+.cs-portrait-bubbles--ready .cs-portrait-bubble{animation:cs-portrait-bubble-enter 550ms var(--ease-out,cubic-bezier(.23,1,.32,1)) var(--cs-bubble-delay) both}
+.cs-portrait-bubble__float{position:relative;isolation:isolate;animation:cs-portrait-bubble-float 5s ease-in-out calc(800ms + var(--cs-bubble-delay)) infinite}
+.cs-portrait-bubble__body{display:flex;align-items:center;gap:7px;padding:11px 14px;border:1px solid #07151b30;border-radius:19px;background:#fff8ec;color:#07151b;box-shadow:0 5px 16px #07151b1c;font-family:'DM Sans',Arial,sans-serif;font-size:14px;font-weight:700;line-height:1.35;white-space:normal;box-sizing:border-box;transition:width 240ms var(--ease-out,cubic-bezier(.23,1,.32,1)),height 240ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.cs-portrait-bubble__body::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:#ff5100}
+.cs-portrait-bubble__profession{display:inline-block;color:#ba3b00}
+.cs-portrait-bubble__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.cs-portrait-bubbles--paused .cs-portrait-bubble__float{animation-play-state:paused}
+@keyframes cs-portrait-bubble-enter{0%{opacity:0;transform:translateY(12px) scale(.94)}65%{opacity:1;transform:translateY(-3px) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cs-portrait-bubble-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(min-width:601px) and (max-width:1100px){.cs-portrait-bubble__body{font-size:11px;padding:9px 10px;gap:5px}}
+@media(max-width:600px){
+ .cs-portrait-bubble{width:114px;max-width:none}
+ .cs-portrait-bubble:nth-child(2){width:106px}
+ .cs-portrait-bubble--profession{width:102px}
+ .cs-portrait-bubble__body{padding:8px;gap:5px;font-size:10.5px;white-space:normal;border-radius:14px}
+ .cs-portrait-bubble__body::before{width:4px;height:4px}
+ .cs-portrait-bubble__profession{display:block;min-width:0}
+}
+@media(max-width:360px){.cs-portrait-bubble{width:96px}.cs-portrait-bubble:nth-child(2){width:92px}.cs-portrait-bubble--profession{width:90px}.cs-portrait-bubble__body{font-size:10px;padding:7px}.cs-portrait-bubble__profession{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){
+ .cs-portrait-bubbles--ready .cs-portrait-bubble{animation:cs-portrait-bubble-fade 200ms var(--ease-out,cubic-bezier(.23,1,.32,1)) var(--cs-bubble-delay) both}
+ .cs-portrait-bubble__float{animation:none}
+ .cs-portrait-bubble__body{transition:none}
+ @keyframes cs-portrait-bubble-fade{from{opacity:0}to{opacity:1}}
+}

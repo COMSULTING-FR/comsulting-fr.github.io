@@ -1,0 +1,39 @@
+.nav .cs-work-toggle{display:flex;align-items:center;gap:13px;width:100%;min-height:44px;padding:13px 12px;border:0;border-radius:7px;background:transparent;color:#a9bbc2;font:700 13px 'DM Sans',sans-serif;text-align:left;cursor:pointer;transition:background .2s ease,color .2s ease}
+.nav .cs-work-toggle i{margin-left:auto;font-style:normal;color:#657e87}
+.nav .cs-work-toggle:hover,.nav .cs-work-toggle.active{background:#182f38;color:#fff}
+.nav .cs-work-toggle.active svg{stroke:var(--orange)}
+.nav .cs-work-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.cs-work-submenu{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s var(--ease-out,cubic-bezier(.23,1,.32,1)),opacity .2s ease}
+.cs-work-submenu>div{min-height:0;overflow:hidden}
+.cs-work-nav.is-open .cs-work-submenu{grid-template-rows:1fr;opacity:1}
+.nav .cs-work-submenu a{gap:9px;padding:11px 10px 11px 20px;font-size:12px;min-height:44px}
+.nav .cs-work-submenu svg{width:16px;height:16px;flex:none}
+.cs-work-submenu small{font:inherit;font-size:10px;letter-spacing:.03em;color:#8da3ab}
+.cs-work-submenu a.active small{color:#ff873e}
+@media(prefers-reduced-motion:reduce){.cs-work-submenu,.nav .cs-work-toggle{transition:none}}
+
+/* Reclaim the removed contact card space; keep copyright anchored below navigation. */
+.sidebar .side-scroll{min-height:0}
+@media(min-width:761px){
+ .sidebar{overflow:hidden}
+ .sidebar .side-scroll{overflow-y:hidden;padding:22px 14px;flex:1}
+ .sidebar .copyright{margin-top:auto}
+}
+@media(min-width:761px) and (max-height:850px){
+ .sidebar .brand{padding:22px 25px 20px}
+ .sidebar .side-scroll{padding:14px}
+ .sidebar .side-label{margin-bottom:10px}
+ .sidebar .side-sep{margin:14px 12px}
+ .sidebar .nav{gap:2px}
+ .sidebar .nav a,.sidebar .cs-work-toggle{min-height:36px;padding-top:8px;padding-bottom:8px}
+ .sidebar .copyright{padding-block:12px}
+}
+@media(min-width:761px) and (max-height:700px){
+ .sidebar .brand{padding:16px 25px 14px}
+ .sidebar .side-scroll{padding:8px 14px}
+ .sidebar .side-label{font-size:9px;margin-bottom:8px}
+ .sidebar .side-sep{margin:6px 12px}
+ .sidebar .nav a,.sidebar .cs-work-toggle{min-height:30px;padding-top:6px;padding-bottom:6px;font-size:11px}
+ .sidebar .nav .cs-work-submenu a{padding-top:6px;padding-bottom:6px;font-size:11px}
+ .sidebar .copyright{padding-block:10px;font-size:9px}
+}

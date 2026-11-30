@@ -1,0 +1,68 @@
+/* Shared section display: the original Place aux créations typography. */
+#main .section-title{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(42px,5.25vw,86px)!important;font-weight:700!important;font-style:italic!important;line-height:.98!important;letter-spacing:-.078em!important;text-transform:uppercase;margin:0!important;max-width:100%}
+#main .section-title .title-strip{display:table;width:max-content;max-width:100%;transform:rotate(-2deg);padding:.07em .17em .14em;margin:.13em 0 .09em;background:var(--navy);color:#fff}
+#main .section-title .title-strip>span{display:block;transform:rotate(2deg)}
+#main .section-title .strip-orange{background:var(--orange);color:var(--navy)}
+.section-kicker+.heading-row{margin-top:0}
+#realisations.section,#regards.section{padding-inline:6vw}
+#videos .section-head{margin-inline:6vw}
+#videos .kicker{margin-bottom:0;font-size:11px;letter-spacing:2.4px;font-weight:800;text-transform:uppercase}
+#studio .section-kicker,#contact .section-kicker{margin-bottom:16px}
+#projets .heading-row p{max-width:36ch}
+#projets .project-status:not(.is-ongoing)::before{background:#65b98b}
+.project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+.concept-button{border:1px solid var(--orange);background:transparent;color:#fff;padding:9px 13px;font-size:10px;line-height:1.2;letter-spacing:.1em;font-weight:800;cursor:pointer;transition:background .2s ease,color .2s ease}
+.concept-button:hover{background:var(--orange);color:var(--navy)}
+.project-palette{display:flex;gap:4px}
+.project-palette span{display:block;width:20px;height:20px;background:var(--swatch);border:1px solid #ffffff40}
+.concept-dialog{position:fixed;margin:auto;width:min(480px,calc(100vw - 36px));max-height:85svh;overflow:auto;border:1px solid #34454c;border-top:3px solid var(--orange);padding:32px;background:var(--navy);color:var(--paper)}
+.concept-dialog::backdrop{background:#031015b8}
+.concept-close{position:absolute;right:9px;top:7px;width:40px;height:40px;background:transparent;color:#fff;border:0;font-size:26px;cursor:pointer}
+.concept-label{display:block;color:#ff873e;font-size:10px;letter-spacing:.13em;font-weight:800;margin-bottom:18px}
+.concept-dialog h2{font-family:'Space Grotesk',sans-serif;font-size:25px;line-height:1.1;margin:0 20px 18px 0;letter-spacing:-.035em}
+.concept-description{font-size:14px;line-height:1.7;margin:0;color:#c8d3d7}
+@media(max-width:600px){#main .section-title{font-size:clamp(35px,9vw,65px)!important}#main .section-title .title-strip{padding:.1em .14em .15em}}
+@media(prefers-reduced-motion:reduce){.concept-button{transition:none}}
+
+/* Common section labels, including video, career and contact. */
+#main .section-kicker,#main .kicker{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:800;line-height:1.5;letter-spacing:2.4px;text-transform:uppercase;color:#738188;margin:0 0 16px}
+#main .section-kicker+.heading-row{margin-top:0}
+#videos .section-head{margin-bottom:45px}
+.contact-honeypot{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+#contact-form button:disabled{cursor:wait}
+.concept-dialog{inset:0;height:fit-content}
+.poster-mobile-open{display:none}
+.poster-lightbox{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:max(58px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#031015f5;color:white;overflow:hidden}
+.poster-lightbox[open]{display:flex;align-items:center;justify-content:center;animation:poster-in 180ms ease-out both}
+.poster-lightbox::backdrop{background:#031015e6}
+.poster-lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.poster-lightbox-close{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:44px;height:44px;border:1px solid #ffffff50;border-radius:50%;background:transparent;color:white;font:28px/1 'DM Sans',sans-serif;cursor:pointer}
+.poster-lightbox.is-closing{animation:poster-out 180ms ease-in both}
+@keyframes poster-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes poster-out{to{opacity:0;transform:translateY(6px)}}
+@media(max-width:600px){
+ #videos .video-upcoming{display:none}
+ #realisations{scroll-margin-top:12px}
+ .poster-mobile-open{display:block;position:absolute;inset:0;z-index:5;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+ .poster-mobile-open:focus-visible{outline:2px solid var(--orange);outline-offset:-3px}
+}
+@media(prefers-reduced-motion:reduce){.poster-lightbox[open],.poster-lightbox.is-closing{animation:none}}
+
+/* A full-width continuation of the existing career columns. */
+.career-stats{grid-column:1/-1;min-width:0;container:career-stats / inline-size;border:1px solid #ff510033;border-radius:12px;background-color:var(--paper);background-image:linear-gradient(#ff510008 1px,transparent 1px),linear-gradient(90deg,#ff510008 1px,transparent 1px);background-size:38px 38px}
+.career-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.career-stats-grid li{min-width:0;padding:28px clamp(18px,2.2vw,34px);position:relative}
+.career-stats-grid li+li::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:1px;background:#ff510030}
+.career-stats-grid strong{display:block;color:var(--orange);font-family:'Space Grotesk',sans-serif;font-size:clamp(44px,5vw,68px);font-weight:700;font-style:italic;letter-spacing:-.07em;line-height:1;white-space:nowrap;margin-bottom:18px}
+.career-stats-grid span{display:block;color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.12em;line-height:1.6}
+.career-stats-grid p{color:#52636a;font-size:13px;line-height:1.65;margin:12px 0 0}
+@container career-stats (max-width:800px){
+ .career-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .career-stats-grid li:nth-child(3)::before{display:none}
+ .career-stats-grid li:nth-child(n+3){border-top:1px solid #ff510030}
+}
+@container career-stats (max-width:340px){
+ .career-stats-grid{grid-template-columns:minmax(0,1fr)}
+ .career-stats-grid li+li::before{display:none}
+ .career-stats-grid li+li{border-top:1px solid #ff510030}
+}

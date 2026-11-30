@@ -1,0 +1,32 @@
+/* V11 cover photo gallery: every rule is confined to the existing photo section. */
+#photos .culinary-accordion{display:flex;gap:0;width:100%;height:68vh;min-height:440px;max-height:720px;overflow:hidden;background:transparent}
+#photos .culinary-photo{position:relative;isolation:isolate;flex:1 1 0;min-width:0;margin:0;border:0;overflow:hidden;background:transparent;cursor:default;transition:flex-grow .65s cubic-bezier(.2,.75,.2,1),filter .45s}
+#photos .culinary-photo>img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:0;padding:0;margin:0;box-shadow:none;transform:none}
+#photos .culinary-restaurant-tag{position:absolute;z-index:2;bottom:18px;left:50%;transform:translate(-50%,8px);white-space:nowrap;max-width:calc(100% - 18px);overflow:hidden;text-overflow:ellipsis;background:rgba(7,21,27,.82);border-left:3px solid #ff5100;padding:10px 14px;color:#fff;font-size:10px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;backdrop-filter:blur(9px)}
+#photos .culinary-accordion:has(.culinary-photo:focus-visible) .culinary-photo{flex-grow:.5;filter:brightness(.65)}
+#photos .culinary-accordion .culinary-photo:focus-visible{flex-grow:4.5;filter:brightness(1);outline:2px solid #ff5100;outline-offset:-2px}
+#photos .culinary-photo:focus-visible .culinary-restaurant-tag{opacity:1;transform:translate(-50%,0)}
+@media(hover:hover){
+ #photos .culinary-accordion:hover .culinary-photo{flex-grow:.5;filter:brightness(.65)}
+ #photos .culinary-accordion .culinary-photo:hover{flex-grow:4.5;filter:brightness(1)}
+ #photos .culinary-photo:hover .culinary-restaurant-tag{opacity:1;transform:translate(-50%,0)}
+}
+@media(hover:none){#photos .culinary-restaurant-tag{opacity:1;transform:translate(-50%,0);font-size:9px;padding:7px 8px;bottom:10px}}
+/* Like the MIGA visuals, size the continuous block from its available width. */
+@media(max-width:1100px){
+ #photos .culinary-accordion{height:auto;aspect-ratio:3/1;min-height:0;max-height:none;gap:0;padding:0;border:0;border-radius:0}
+ #photos .culinary-photo{padding:0;border:0;border-radius:0;min-height:0}
+ #photos .culinary-photo>img{position:absolute;inset:0;object-fit:cover;object-position:center top;border-radius:0}
+}
+@media(max-width:600px){#photos .culinary-accordion{aspect-ratio:2/1}}
+@media(max-width:600px) and (hover:hover){#photos .culinary-accordion:hover .culinary-photo{flex-grow:.7}#photos .culinary-accordion .culinary-photo:hover{flex-grow:3.5}}
+@media(max-width:600px){#photos .culinary-restaurant-tag{white-space:normal;text-align:center;font-size:7.5px;letter-spacing:0;padding:7px 3px;max-width:calc(100% - 6px)}}
+@media(max-width:600px){
+ #photos .culinary-accordion{height:clamp(420px,55dvh,480px);aspect-ratio:auto;touch-action:pan-y pinch-zoom}
+ #photos .culinary-accordion .culinary-photo,
+ #photos .culinary-accordion .culinary-photo:is(:hover,:focus-visible){flex-grow:1;min-width:clamp(18px,5vw,24px);filter:none;transition:flex-grow 400ms cubic-bezier(.2,.75,.2,1)}
+ #photos .culinary-accordion .culinary-photo.is-selected{flex-grow:18}
+ #photos .culinary-photo .culinary-restaurant-tag{opacity:1;transform:translateX(-50%);writing-mode:vertical-rl;white-space:nowrap;max-width:none;max-height:70%;font-size:8px;letter-spacing:.04em;padding:8px 4px;bottom:12px}
+ #photos .culinary-photo.is-selected .culinary-restaurant-tag{writing-mode:horizontal-tb;white-space:normal;max-width:calc(100% - 16px);font-size:10px;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){#photos .culinary-accordion .culinary-photo,#photos .culinary-accordion .culinary-photo:is(:hover,:focus-visible),#photos .culinary-restaurant-tag{transition:none}}
